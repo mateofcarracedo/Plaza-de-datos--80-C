@@ -2,7 +2,7 @@
 
 - **Estado:** borrador v0 (2026-12-01). Rutas y campos propuestos; se ajustan en el PR.
 - **Lo usan:** API (implementa), front (consume). Con este documento el front se puede hacer contra datos de prueba antes de que la API exista.
-- **Decisiones:** el navegador habla solo con la API; el broker no se expone (#19).
+- **Decisiones:** el navegador habla solo con la API; el broker no se expone (#19, *propuesto, a confirmar*).
 
 ## Convenciones
 
@@ -51,7 +51,7 @@ Estado actual de todas las heladeras. Es lo que usa la vista principal (#19); el
     "en_servicio": true,
     "conexion": "online",
     "ultima_lectura": {"temp_c": -79.42, "ts": "2026-12-01T22:15:00.000Z", "valida": true},
-    "alerta": null
+    "alertas": []
   },
   {
     "id": "heladera-02",
@@ -63,12 +63,12 @@ Estado actual de todas las heladeras. Es lo que usa la vista principal (#19); el
     "en_servicio": true,
     "conexion": "online",
     "ultima_lectura": {"temp_c": -66.10, "ts": "2026-12-01T22:15:00.000Z", "valida": true},
-    "alerta": {"tipo": "temperatura", "desde": "2026-12-01T22:04:00.000Z"}
+    "alertas": [{"tipo": "temperatura", "desde": "2026-12-01T22:04:00.000Z"}]
   }
 ]
 ```
 - `conexion`: último evento de `eventos_conexion` (`online`, `offline`, o `null` si nunca se conectó).
-- `alerta`: la alerta activa de mayor gravedad, o `null` (ver `alertas.md`).
+- `alertas`: lista de todas las alertas activas, ordenadas por gravedad: `temperatura` > `sin_datos` > `sonda` (*propuesto*). Lista vacía si no hay ninguna (ver `alertas.md`).
 
 ### `GET /api/heladeras/{id}`
 Una heladera: los mismos campos de arriba más su configuración (`umbral_c`, `minutos_fuera_rango`, `minutos_sin_datos`).

@@ -7,11 +7,13 @@ Placas (ESP32) → Mosquitto (MQTT) → ingesta → MySQL → API + panel web y 
 ## El contrato manda
 
 `docs/` es el contrato entre las partes del sistema. Antes de implementar, leer lo que corresponda:
+- `docs/README.md`: índice del contrato, cómo se cambia y convenciones generales
 - `docs/decisiones.md`: decisiones tomadas y su motivo
 - `docs/contrato-mqtt.md`: temas y mensajes MQTT
 - `docs/esquema-db.md`: tablas de la base
 - `docs/api.md`: endpoints de la API
 - `docs/alertas.md`: reglas de alerta y formato de los avisos
+- `docs/mejoras.md`: ideas que quedan fuera del MVP
 
 Si para resolver una issue hace falta cambiar el contrato, **no lo cambies por tu cuenta**: avisá, explicá por qué y proponé el cambio. Si se acepta, el cambio al contrato va en el mismo PR que el código.
 

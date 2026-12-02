@@ -29,5 +29,5 @@ Las propuso Augusto al armar el tablero y se presentaron en la llamada. Si nadie
 | 2026-12-01 | Las alertas son un servicio aparte que corre siempre y lee la base. | La alarma no puede depender de que alguien tenga la página abierta. | #22 |
 | 2026-12-01 | El criterio de alerta lo definen los investigadores del IFIBYNE, a partir de una propuesta nuestra. | Ellos conocen el riesgo de cada reactivo. | #9 |
 | 2026-12-01 | Git: una branch por task y PR con una revisión antes de mergear a `main`. | `main` siempre funciona. | #10 |
-| 2026-12-01 | Repo: una carpeta por servicio y un único `docker-compose.yml` en la raíz. | Se corresponde con la arquitectura. | #10 |
+| 2026-12-01 | Repo: una carpeta por servicio y un único `docker-compose.yml` en la raíz. Se aplica en #10. | Se corresponde con la arquitectura. | #10 |
 | 2026-12-01 | Cada responsable tiene siempre Telegram o mail activo; WhatsApp no oficial es un canal extra, nunca el único. | El número de WhatsApp no oficial puede ser bloqueado sin aviso. | #6 |

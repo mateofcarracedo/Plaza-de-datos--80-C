@@ -36,7 +36,9 @@ Una fila por medición recibida.
 | `ts` | `DATETIME(3)` NOT NULL | Hora de la medición (`ts` del mensaje) o, si vino `null`, la de recepción |
 | `recibida_en` | `DATETIME(3)` NOT NULL | Hora en que la ingesta la guardó |
 | `valida` | `BOOLEAN` NOT NULL | Falso si `temp_c` es `NULL` o está fuera de rango (ver `contrato-mqtt.md`) |
+| `valor_crudo` | `VARCHAR(64)` NULL | Valor recibido tal cual, cuando no es numérico o está fuera de rango (*propuesto*) |
 
+- Si `temp_c` no es numérico o está fuera de [-120, 50] °C, se guarda `temp_c = NULL`, `valida = false` y el valor recibido en `valor_crudo`. El insert nunca falla por el valor (*propuesto*).
 - `UNIQUE (heladera_id, ts)`: descarta duplicados de QoS 1. La ingesta usa `INSERT IGNORE` (o equivalente).
 - Índice por `(heladera_id, ts)` para el historial.
 

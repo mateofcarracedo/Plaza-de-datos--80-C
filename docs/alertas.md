@@ -2,7 +2,7 @@
 
 - **Estado:** borrador v0 (2026-12-01). Los valores por defecto son la propuesta que se lleva a los investigadores (#9); ellos los ajustan.
 - **Lo usan:** servicio de alertas (implementa), API y front (muestran el estado).
-- **Decisiones:** servicio aparte que corre siempre y lee la base, no la página (#22). Canales: Telegram, WhatsApp (no oficial) y mail (#6).
+- **Decisiones:** servicio aparte que corre siempre y lee la base, no la página (#22, *propuesto, a confirmar*). Canales: Telegram, WhatsApp (no oficial) y mail (#6).
 
 ## Cómo funciona
 
@@ -21,8 +21,10 @@ Los tiempos y el umbral salen de cada fila de `heladeras` (configurables desde e
 | `sonda` | Las últimas **3** lecturas son inválidas (*propuesto*) | Llega una lectura válida | 3 lecturas (≈ 3 min) |
 
 Notas:
+- Si en la ventana de `minutos_fuera_rango` no hay ninguna lectura válida, la alerta de `temperatura` no se dispara: ese caso lo cubren `sonda` y `sin_datos`.
 - `sin_datos` cubre cortes de luz, de Wi-Fi y placas colgadas. El evento `offline` de MQTT se muestra en el panel enseguida, pero la alerta espera `minutos_sin_datos` para no avisar por un corte de segundos.
 - Una heladera puede tener más de una alerta activa a la vez (por ejemplo, `sonda` y después `sin_datos`).
+- Orden de gravedad, de mayor a menor: `temperatura` > `sin_datos` > `sonda` (*propuesto*). La API devuelve las alertas activas en ese orden.
 
 ## Sin spam
 

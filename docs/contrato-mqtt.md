@@ -49,6 +49,7 @@ Reglas:
 - **Sin hora:** si `ts` es `null`, la ingesta usa la hora de recepción.
 - **Duplicados:** QoS 1 garantiza entrega **al menos una vez**, así que un mensaje puede llegar repetido. La ingesta descarta duplicados por (heladera, `ts`).
 - **Lectura inválida:** `temp_c` en `null`, o fuera del rango **[-120, 50] °C** (*propuesto, a validar*), se guarda marcada como inválida y cuenta para la alerta de sonda caída (ver `alertas.md`). Nunca se descarta sin registro.
+- **Cómo se guarda una lectura inválida:** si `temp_c` no es numérico o está fuera de [-120, 50] °C, la ingesta guarda `temp_c = NULL`, `valida = false` y el valor recibido en `valor_crudo` (ver `esquema-db.md`). El insert nunca falla por el valor (*propuesto*).
 
 ## Estado (`online` / `offline`)
 
