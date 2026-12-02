@@ -38,7 +38,7 @@ Una fila por medición recibida.
 | `valida` | `BOOLEAN` NOT NULL | Falso si `temp_c` es `NULL` o está fuera de rango (ver `contrato-mqtt.md`) |
 | `valor_crudo` | `VARCHAR(64)` NULL | Valor recibido tal cual, cuando no es numérico o está fuera de rango (*propuesto*) |
 
-- Si `temp_c` no es numérico o está fuera de [-120, 50] °C, se guarda `temp_c = NULL`, `valida = false` y el valor recibido en `valor_crudo`. El insert nunca falla por el valor (*propuesto*).
+- Si `temp_c` no es numérico o está fuera de [-120, 50] °C, se guarda `temp_c = NULL`, `valida = false` y el valor recibido en `valor_crudo`; si tiene más de 64 caracteres, se guarda recortado a 64. El insert nunca falla por el valor (*propuesto*).
 - `UNIQUE (heladera_id, ts)`: descarta duplicados de QoS 1. La ingesta usa `INSERT IGNORE` (o equivalente).
 - Índice por `(heladera_id, ts)` para el historial.
 
